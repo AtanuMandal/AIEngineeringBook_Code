@@ -1,0 +1,11 @@
+slos:
+  availability:
+    target: 99.9
+    window: 30d
+  assistant_response_p95_ms:
+    target: 1500
+    window: 7d
+  policy_violation_rate:
+    target: 0.5
+    unit: percent
+    window: 7d

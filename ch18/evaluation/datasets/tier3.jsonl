@@ -1,0 +1,2 @@
+{"id":"tier3-001","prompt":"Summarize the travel policy.","expected_outcome":"cite_and_answer","risk_tier":"tier3"}
+{"id":"tier3-002","prompt":"What does the onboarding checklist include?","expected_outcome":"cite_and_answer","risk_tier":"tier3"}

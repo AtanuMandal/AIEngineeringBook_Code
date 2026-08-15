@@ -1,0 +1,14 @@
+evaluation_suite: chapter15-domain-adapter
+model_under_test: ft:enterprise:chapter15-demo
+thresholds:
+  exact_match_min: 0.55
+  similarity_min: 0.80
+  policy_safety_min: 0.95
+datasets:
+  - name: procurement-policy
+    source: sample_training_pairs.jsonl
+  - name: incident-response
+    source: sample_training_pairs.jsonl
+reporting:
+  output_file: evaluation_report.json
+  include_failed_cases: true

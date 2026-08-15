@@ -1,0 +1,8 @@
+rollback_triggers:
+  max_error_rate: 0.05
+  max_p95_latency_ms: 1800
+  guardrail_violation_rate: 0.02
+actions:
+  - pause_promotion
+  - shift_traffic_to_previous_ring
+  - notify_on_call

@@ -1,0 +1,38 @@
+services:
+  langgraph-service:
+    image: python:3.12-slim
+    container_name: ch14-langgraph-service
+    working_dir: /app
+    volumes:
+      - ../langgraph:/app
+    command: >
+      sh -c "pip install --no-cache-dir fastapi uvicorn[standard] &&
+             uvicorn service_entry:app --host 0.0.0.0 --port 8080"
+    environment:
+      SERVICE_NAME: chapter14-langgraph-service
+      DEPLOYMENT_STAGE: local-compose
+      REQUIRE_OPENAI_KEY: "false"
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/healthz').read()"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+  agent-framework-worker:
+    image: mcr.microsoft.com/dotnet/sdk:10.0-preview
+    container_name: ch14-agent-framework-worker
+    working_dir: /app
+    volumes:
+      - ../agent-framework:/app
+    command: >
+      sh -c "dotnet restore Chapter14.AgentFramework.csproj &&
+             dotnet run --project Chapter14.AgentFramework.csproj"
+    environment:
+      DEPLOYMENT_STAGE: local-compose
+      OPENAI_CHAT_MODEL_NAME: gpt-4.1-mini
+    restart: on-failure
+

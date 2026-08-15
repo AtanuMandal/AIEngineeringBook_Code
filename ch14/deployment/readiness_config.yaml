@@ -1,0 +1,36 @@
+version: "1.0"
+service: chapter14-langgraph-service
+environment: production
+
+readiness_gates:
+  startup:
+    - id: config-loaded
+      required: true
+      description: Service config and feature flags loaded.
+    - id: model-selected
+      required: true
+      description: Target model configuration is valid.
+
+  dependencies:
+    - id: llm-provider
+      required: true
+      timeout_ms: 1200
+      description: LLM provider handshake succeeds.
+    - id: telemetry-exporter
+      required: true
+      timeout_ms: 800
+      description: Trace/log exporter endpoint is reachable.
+
+  operations:
+    - id: rollback-plan-attached
+      required: true
+      description: Rollback command and previous image tag are recorded.
+    - id: runbook-linked
+      required: true
+      description: On-call runbook URL and escalation owner exist.
+
+release_policy:
+  max_error_rate_percent: 2
+  p95_latency_ms: 1200
+  canary_minutes_before_full_rollout: 20
+

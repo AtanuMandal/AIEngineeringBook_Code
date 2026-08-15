@@ -1,0 +1,26 @@
+{
+  "release": {
+    "name": "chapter20-enterprise-agent",
+    "environment": "staging",
+    "owner": "platform-ai"
+  },
+  "decision_thresholds": {
+    "go_min_score": 0.85,
+    "conditional_go_min_score": 0.70,
+    "max_high_severity_findings": 0,
+    "max_regression_rate": 0.05,
+    "max_daily_cost_usd": 250.0
+  },
+  "gates": [
+    { "id": "eval_regression", "metric": "regression_rate", "operator": "<=", "target": 0.05, "weight": 0.35, "required": true },
+    { "id": "security_injection_scan", "metric": "high_severity_findings", "operator": "<=", "target": 0, "weight": 0.30, "required": true },
+    { "id": "cost_budget", "metric": "daily_cost_usd", "operator": "<=", "target": 250.0, "weight": 0.20, "required": true },
+    { "id": "latency_slo", "metric": "p95_latency_ms", "operator": "<=", "target": 1800, "weight": 0.15, "required": false }
+  ],
+  "sample_metrics": {
+    "regression_rate": 0.03,
+    "high_severity_findings": 0,
+    "daily_cost_usd": 194.2,
+    "p95_latency_ms": 1710
+  }
+}

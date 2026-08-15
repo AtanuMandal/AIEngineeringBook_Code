@@ -1,0 +1,23 @@
+[
+  {
+    "event_id": "evt-1001",
+    "tenant_id": "contoso-finance",
+    "event_type": "text",
+    "content": "Summarize quarterly expense anomalies by region.",
+    "sensitivity": "medium"
+  },
+  {
+    "event_id": "evt-1002",
+    "tenant_id": "fabrikam-retail",
+    "event_type": "image",
+    "content": "invoice_scan_2025_09.png",
+    "sensitivity": "low"
+  },
+  {
+    "event_id": "evt-1003",
+    "tenant_id": "northwind-legal",
+    "event_type": "audio",
+    "content": "legal_intake_call_77.wav",
+    "sensitivity": "high"
+  }
+]

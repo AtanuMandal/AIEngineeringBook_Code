@@ -1,0 +1,10 @@
+rings:
+  - name: dev
+    traffic_percent: 10
+    promotion_after_minutes: 10
+  - name: staging
+    traffic_percent: 25
+    promotion_after_minutes: 30
+  - name: prod
+    traffic_percent: 100
+    promotion_after_minutes: 0

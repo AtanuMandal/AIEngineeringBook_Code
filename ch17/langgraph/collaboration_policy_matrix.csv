@@ -1,0 +1,6 @@
+role,agent,action,allowed,escalation_group
+analyst,planner-agent,create_plan,true,not-required
+analyst,executor-agent,release_payment,false,finance-approvers
+finance_admin,executor-agent,release_payment,true,not-required
+risk_officer,audit-agent,export_audit_bundle,true,not-required
+support_agent,audit-agent,export_audit_bundle,false,security-approvers

@@ -1,0 +1,13 @@
+{
+  "chapter": 18,
+  "artifact_name": "enterprise-assistant",
+  "version": "0.1.0",
+  "build_sha": "sample-local",
+  "components": [
+    "api/assistant_controller.py",
+    "orchestration/assistant_orchestrator.py",
+    "evaluation/run_regression.py",
+    "agent-framework/Program.cs"
+  ],
+  "generated_mode": "dry-run"
+}

@@ -1,0 +1,22 @@
+version: ch19-v1
+default_mode: dry_run
+search:
+  providers:
+    - internal_kb
+    - web_stub
+  max_results_per_provider: 4
+  timeout_seconds: 8
+  retry_attempts: 2
+security:
+  allowed_domains:
+    - docs.example.com
+    - standards.example.org
+  blocked_terms:
+    - password
+    - secret_key
+governance:
+  retention_days: 30
+  redact_pii: true
+quality:
+  min_citations: 2
+  min_top_score: 0.35

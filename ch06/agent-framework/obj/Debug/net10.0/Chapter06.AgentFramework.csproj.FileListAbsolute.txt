@@ -1,0 +1,5 @@
+C:\01. Atanu\AIEngineeringBook\code\ch06\agent-framework\obj\Debug\net10.0\Chapter06.AgentFramework.csproj.AssemblyReference.cache
+C:\01. Atanu\AIEngineeringBook\code\ch06\agent-framework\obj\Debug\net10.0\Chapter06.AgentFramework.GeneratedMSBuildEditorConfig.editorconfig
+C:\01. Atanu\AIEngineeringBook\code\ch06\agent-framework\obj\Debug\net10.0\Chapter06.AgentFramework.AssemblyInfoInputs.cache
+C:\01. Atanu\AIEngineeringBook\code\ch06\agent-framework\obj\Debug\net10.0\Chapter06.AgentFramework.AssemblyInfo.cs
+C:\01. Atanu\AIEngineeringBook\code\ch06\agent-framework\obj\Debug\net10.0\Chapter06.AgentFramework.csproj.CoreCompileInputs.cache
